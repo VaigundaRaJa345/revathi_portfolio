@@ -278,7 +278,7 @@ body.hovering-project .custom-cursor-follower {
     transition: opacity 0.2s;
 }
 body.hovering-project .custom-cursor-follower::after {
-    content: 'VIEW';
+    content: 'DISCOVER';
     opacity: 1;
 }
 

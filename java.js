@@ -367,18 +367,18 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             
             // Visual loading state
-            msg.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i> Sending message...';
+            msg.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i> Transmitting inquiry...';
             msg.className = '';
             
             const submitBtn = form.querySelector('button[type="submit"]');
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = 'Sending...';
+                submitBtn.innerHTML = 'Transmitting...';
             }
 
             fetch(scriptURL, { method: 'POST', body: new FormData(form) })
                 .then(response => {
-                    msg.innerHTML = '<i class="fa-solid fa-circle-check" style="margin-right:8px;"></i> Message sent successfully!';
+                    msg.innerHTML = '<i class="fa-solid fa-circle-check" style="margin-right:8px;"></i> Transmission successful. Speak soon.';
                     msg.className = 'success';
                     
                     setTimeout(() => { 
@@ -389,7 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     form.reset();
                 })
                 .catch(error => {
-                    msg.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="margin-right:8px;"></i> Error sending message. Please try again.';
+                    msg.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="margin-right:8px;"></i> Transmission failed. Please retry.';
                     msg.className = 'error';
                     
                     setTimeout(() => { 
@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 .finally(() => {
                     if (submitBtn) {
                         submitBtn.disabled = false;
-                        submitBtn.innerHTML = 'Submit Message <i class="fa-solid fa-arrow-right-long" style="margin-left:8px;"></i>';
+                        submitBtn.innerHTML = 'Send Inquiry <i class="fa-solid fa-arrow-right-long" style="margin-left:8px;"></i>';
                     }
                 });
         });
