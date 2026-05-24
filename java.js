@@ -218,21 +218,24 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 3. Parallax Images on Scroll
+    // 3. Parallax Images and Device Mockups on Scroll
     const parallaxElements = document.querySelectorAll("[data-speed]");
     parallaxElements.forEach(el => {
         const speed = parseFloat(el.getAttribute("data-speed"));
+        const targetVisual = el.querySelector("img, .project-placeholder-bg, .project-mockup-browser");
         
-        gsap.to(el.querySelector("img, .project-placeholder-bg"), {
-            scrollTrigger: {
-                trigger: el,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true
-            },
-            yPercent: speed * 100,
-            ease: "none"
-        });
+        if (targetVisual) {
+            gsap.to(targetVisual, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                },
+                yPercent: speed * 100,
+                ease: "none"
+            });
+        }
     });
 
     // 4. Experience Timeline Scroll Progression
@@ -259,6 +262,38 @@ document.addEventListener("DOMContentLoaded", () => {
             onEnterBack: () => item.classList.add("active"),
             onLeaveBack: () => item.classList.remove("active")
         });
+    });
+
+    // 5. Marketing Metrics Count-up Animations
+    const countUpElements = document.querySelectorAll(".count-up");
+    countUpElements.forEach(el => {
+        const targetValue = parseFloat(el.getAttribute("data-target"));
+        const isDecimal = el.textContent.includes('.');
+        const decimals = isDecimal ? 1 : 0;
+        
+        gsap.fromTo(el, 
+            { textContent: 0 }, 
+            {
+                textContent: targetValue,
+                duration: 2.2,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 95%",
+                    toggleActions: "play none none none"
+                },
+                snap: { textContent: isDecimal ? 0.1 : 1 },
+                onUpdate: function() {
+                    // Force text display formatting
+                    const val = parseFloat(this.targets()[0].textContent);
+                    if (isDecimal) {
+                        el.textContent = val.toFixed(1);
+                    } else {
+                        el.textContent = Math.ceil(val);
+                    }
+                }
+            }
+        );
     });
 
     /* ==========================================================================

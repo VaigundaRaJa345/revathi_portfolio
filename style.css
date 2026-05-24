@@ -880,177 +880,595 @@ nav ul li a:hover::after {
 }
 
 /* ==========================================================================
-   PROJECTS SHOWCASE
+   PROJECTS ARCHITECTURE (RESTRUCTURED)
    ========================================================================== */
 #projects {
     border-bottom: 1px solid var(--border-color);
     background-color: var(--bg-secondary);
 }
 
-.projects-header {
-    margin-bottom: var(--space-lg);
+.projects-section-header {
+    margin-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--space-sm);
 }
 
-.projects-list {
+.projects-section-subtitle {
+    font-family: var(--font-serif);
+    font-size: var(--fs-md);
+    font-style: italic;
+    color: var(--accent-gold);
+    margin-top: 5px;
+}
+
+.projects-subsection-wrapper {
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.projects-subsection-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.projects-subsection-title::after {
+    content: '';
+    flex-grow: 1;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+.projects-subsection-title.highlighted-title {
+    color: var(--accent-color);
+}
+
+.marketing-focus-tagline {
+    font-family: var(--font-serif);
+    font-size: var(--fs-md);
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-top: -15px;
+    margin-bottom: var(--space-md);
+    max-width: 600px;
+    line-height: 1.4;
+}
+
+/* --- SUBSECTION A: Web Applications Alternating Grid --- */
+.web-dev-showcase-list {
     display: flex;
     flex-direction: column;
     gap: var(--space-xl);
 }
 
-.project-item {
+.web-project-item {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.1fr 0.9fr;
     gap: var(--space-md);
     align-items: center;
 }
 
-/* Alternating rows for asymmetric rhythm */
-.project-item:nth-child(even) {
-    grid-template-columns: 0.8fr 1.2fr;
+.web-project-item.alternate-row {
+    grid-template-columns: 0.9fr 1.1fr;
 }
-.project-item:nth-child(even) .project-media-wrap {
+
+.web-project-item.alternate-row .web-project-visual {
     order: 2;
 }
 
-.project-media-wrap {
+/* CSS Mockups - Browser Shells */
+.web-project-visual {
     width: 100%;
     position: relative;
-    padding-top: 60%; /* Cinematic wide aspect ratio */
-    overflow: hidden;
-    border-radius: 6px;
+    padding-top: 58%; /* Browser widescreen aspect ratio */
     background-color: var(--bg-tertiary);
+    border-radius: 6px;
     border: 1px solid var(--border-color);
+    overflow: hidden;
 }
 
-/* Stylized geometric background shape instead of generic empty space */
-.project-placeholder-bg {
+.project-mockup-browser {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-primary) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.project-placeholder-shape {
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    border: 1px solid rgba(255, 255, 255, 0.03);
-    transform: rotate(45deg);
-    transition: transform var(--transition-smooth), border-color var(--transition-smooth);
-}
-.project-item:hover .project-placeholder-shape {
-    transform: rotate(90deg) scale(1.15);
-    border-color: rgba(226, 91, 69, 0.15);
-}
-
-.project-placeholder-icon {
-    font-size: var(--fs-xl);
-    color: var(--text-muted);
-    opacity: 0.3;
-    z-index: 2;
-    transition: color 0.3s, transform 0.3s;
-}
-.project-item:hover .project-placeholder-icon {
-    color: var(--accent-color);
-    transform: scale(1.1);
-    opacity: 0.6;
-}
-
-.project-info-wrap {
     display: flex;
     flex-direction: column;
 }
 
-.project-number {
-    font-family: var(--font-heading);
-    font-size: var(--fs-sm);
-    color: var(--accent-gold);
+.browser-header {
+    height: 32px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 6px;
+}
+
+.browser-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--border-color-light);
+}
+
+.browser-address {
+    margin-left: 20px;
+    flex-grow: 1;
+    max-width: 320px;
+    height: 18px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 9px;
+    font-family: var(--font-body);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.5px;
+}
+
+.browser-body {
+    flex-grow: 1;
+    position: relative;
+    background-color: var(--bg-primary);
+    overflow: hidden;
+}
+
+/* Custom Interactive Mockup Screens */
+.browser-mock-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform var(--transition-smooth);
+}
+
+.web-project-visual:hover .browser-mock-content {
+    transform: scale(1.03) translateY(-2px);
+}
+
+/* Valli Enterprises Mock Design */
+.val-ent-mock {
+    background: linear-gradient(135deg, #0e1014 0%, #15181e 100%);
+    align-items: flex-start;
+}
+.val-ent-mock .mock-logo {
+    font-family: var(--font-serif);
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: var(--space-xs);
+    margin-bottom: 15px;
+    color: var(--accent-gold);
 }
-
-.project-title {
-    font-family: var(--font-heading);
-    font-size: var(--fs-xl);
+.val-ent-mock .mock-hero-line {
+    font-size: 26px;
     font-weight: 700;
     line-height: 1.1;
-    margin-bottom: var(--space-xs);
+    color: #fff;
+}
+.val-ent-mock .mock-grid-box {
+    margin-top: 15px;
+    width: 80px;
+    height: 2px;
+    background-color: var(--accent-color);
 }
 
-.project-tags {
+/* Retail OS Dashboard Mock Design */
+.retail-os-mock {
+    background-color: #0b0c0e;
+    padding: 15px;
+    justify-content: space-between;
+}
+.retail-os-mock .mock-dash-header {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+}
+.retail-os-mock .mock-dash-metric {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    align-items: flex-end;
+    gap: 12px;
+    height: 60px;
+    margin: 10px 0;
+}
+.retail-os-mock .mock-stat-bar {
+    flex-grow: 1;
+    background-color: var(--border-color-light);
+    border-radius: 2px;
+    transition: height var(--transition-smooth), background-color 0.3s;
+}
+.web-project-visual:hover .retail-os-mock .mock-stat-bar {
+    background-color: var(--accent-color);
+}
+.retail-os-mock .mock-dash-table {
+    height: 18px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+}
+
+/* Vadiva Labs Mock Design */
+.vadiva-mock {
+    background: radial-gradient(circle at center, #191b22 0%, #0d0f13 100%);
+    align-items: center;
+}
+.vadiva-mock .mock-title {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #fff;
+}
+.vadiva-mock .mock-line-art {
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    margin: 10px 0;
+    transition: transform 1.5s var(--ease-out-expo), border-color 0.5s;
+}
+.web-project-visual:hover .vadiva-mock .mock-line-art {
+    transform: rotate(180deg);
+    border-color: var(--accent-gold);
+}
+.vadiva-mock .mock-caption {
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+/* Web Details */
+.web-project-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.web-project-meta {
+    font-family: var(--font-body);
+    font-size: 10px;
+    color: var(--accent-gold);
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.web-project-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+    color: var(--text-primary);
+}
+
+.web-project-narrative {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
     margin-bottom: var(--space-sm);
 }
 
-.project-tag {
+.narrative-block h5 {
     font-size: 11px;
-    font-family: var(--font-body);
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--text-muted);
-    border: 1px solid var(--border-color);
-    padding: 4px 10px;
-    border-radius: 20px;
+    margin-bottom: 3px;
 }
 
-.project-desc {
-    color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: var(--space-sm);
+.narrative-block p {
     font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
 }
 
-.project-link-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-body);
-    font-size: var(--fs-xs);
+.narrative-row-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xs);
+}
+
+/* --- SUBSECTION B: Marketing & Digital Growth Works --- */
+.marketing-focus-wrapper {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    padding: var(--space-md);
+    border-radius: 8px;
+}
+
+.marketing-case-study-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.marketing-case-card {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    border-radius: 6px;
+    padding: var(--space-md);
+    transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.marketing-case-card:hover {
+    border-color: var(--border-color-light);
+    transform: translateY(-2px);
+}
+
+.marketing-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--space-xs);
+    margin-bottom: var(--space-sm);
+}
+
+.campaign-brand-label {
+    font-size: 10px;
     text-transform: uppercase;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: var(--text-primary);
-    width: fit-content;
-    padding-bottom: 5px;
-    border-bottom: 1px solid var(--accent-color);
-    transition: border-bottom-color 0.3s, color 0.3s;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
 }
 
-.project-link-btn:hover {
+.campaign-brand-name {
+    font-family: var(--font-heading);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.campaign-link-icon {
+    font-size: 16px;
+    color: var(--text-secondary);
+    transition: color 0.3s;
+}
+
+.campaign-link-icon:hover {
+    color: var(--accent-color);
+}
+
+.marketing-card-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-md);
+    align-items: start;
+}
+
+.marketing-strategy-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.marketing-focus-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.m-tag {
+    font-size: 10px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--accent-gold);
+    border: 1px solid rgba(223, 186, 115, 0.15);
+    background-color: rgba(223, 186, 115, 0.02);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.marketing-metrics-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: var(--space-sm);
+}
+
+.metric-box {
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    padding-bottom: 15px;
+}
+
+.metric-box:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.metric-number-wrap {
+    font-family: var(--font-heading);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: var(--accent-color);
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+}
+
+.metric-symbol {
+    font-family: var(--font-serif);
+    font-size: var(--fs-md);
+    font-style: italic;
+    color: var(--accent-gold);
+    margin-left: 2px;
+}
+
+.metric-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+/* --- SECTION 02: College Projects (Academic Explorations) --- */
+.academic-section-header {
+    margin-top: var(--space-xl);
+}
+
+.academic-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+}
+
+.academic-project-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.academic-project-card:hover {
+    border-color: var(--border-color-light);
+    transform: translateY(-2px);
+}
+
+.academic-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.academic-project-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.academic-tags {
+    display: flex;
+    gap: 6px;
+}
+
+.acad-tag {
+    font-size: 9px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.academic-desc {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.academic-narrative-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.acad-info-block h6 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent-gold);
+    margin-bottom: 2px;
+}
+
+.acad-info-block p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.academic-card-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.academic-link {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--accent-color);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.academic-link:hover {
     color: var(--accent-color);
     border-bottom-color: transparent;
 }
 
-.project-link-btn i {
-    font-size: 12px;
-    transition: transform 0.3s var(--ease-out-expo);
-}
-
-.project-link-btn:hover i {
-    transform: translate(3px, -3px);
+.academic-link-disabled {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 @media (max-width: 1024px) {
-    .project-item, .project-item:nth-child(even) {
+    .web-project-item, .web-project-item.alternate-row {
         grid-template-columns: 1fr;
         gap: var(--space-sm);
     }
-    .project-item:nth-child(even) .project-media-wrap {
+    .web-project-item.alternate-row .web-project-visual {
         order: 0;
     }
-    .project-media-wrap {
+    .web-project-visual {
         padding-top: 50%;
     }
+    .marketing-card-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+    }
+    .academic-showcase-grid {
+        grid-template-columns: 1fr;
+    }
 }
+
 
 /* ==========================================================================
    SKILLS SECTION
