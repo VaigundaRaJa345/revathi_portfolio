@@ -3,265 +3,589 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaigundaraja Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/bb158cfafa.js" crossorigin="anonymous"></script>
+    <title>Vaigundaraja | Creative Software Developer & Marketing Executive</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Portfolio of Vaigundaraja, a passionate software developer and Marketing Executive at Velammal Knowledge Park. Highly experienced in Python, Flutter, Dart, and responsive web systems.">
+    <meta name="keywords" content="Vaigundaraja, Software Developer, Marketing Executive, Velammal Knowledge Park, Python, Flutter, Web Design, Quick Aid, Astro">
+    <meta property="og:title" content="Vaigundaraja Portfolio | Astro">
+    <meta property="og:description" content="Premium, editorial portfolio showcasing software engineering works and marketing experience.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
     <link rel="icon" href="images/favicon.ico.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-------------VIDEO BACKGROUND-->
-    <video autoplay muted loop id="bg-video">
-    <source src="images/2611250-uhd_3840_2160_30fps.mp4" type="video/mp4" />
-    Your browser does not support HTML5 video.
-  </video>
-    <!-- ========== Header Section ========== -->
-    <div id="header">
-        
-            <nav>
-                <p class="logo">They Call Me Astro</p>
-                <ul id="sidemenu">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Projects on Hand</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    
-                    <li><i class="fa-solid fa-xmark" onclick="closemenu()" tabindex="0" aria-label="Close menu"></i></li>
+
+    <!-- Ambient / Decorative Overlays -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="ambient-glow-2" aria-hidden="true"></div>
+    
+    <!-- Background Grid Lines -->
+    <div class="grid-lines" aria-hidden="true">
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+    </div>
+    
+    <!-- Custom Interactive Cursor -->
+    <div class="custom-cursor" id="cursor" aria-hidden="true"></div>
+    <div class="custom-cursor-follower" id="cursor-follower" aria-hidden="true"></div>
+
+    <!-- Cinematic Background Video -->
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="images/2611250-uhd_3840_2160_30fps.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <!-- ========== Navigation Header ========== -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <a href="#hero" class="logo magnetic-target">They Call Me Astro</a>
+            </div>
+            
+            <nav id="desktop-nav">
+                <ul>
+                    <li><a href="#about" class="magnetic-target">About</a></li>
+                    <li><a href="#timeline" class="magnetic-target">Experience</a></li>
+                    <li><a href="#projects" class="magnetic-target">Projects</a></li>
+                    <li><a href="#skills" class="magnetic-target">Skills</a></li>
+                    <li><a href="#certifications" class="magnetic-target">Credentials</a></li>
+                    <li><a href="#contact" class="magnetic-target">Contact</a></li>
                 </ul>
-                <i class="fa-solid fa-bars" onclick="openmenu()" tabindex="0" aria-label="Open menu"></i>
             </nav>
-            <div class="header-text container">
-                <h1 class="animate__animated animate__fadeIn">Hi, <span>I'm Vaigundaraja</span></h1>
-                <p class="animate__animated animate__pulse">Of course, bad code can be cleaned</p>
-                <div class="social-icons">
-                    <a href="https://github.com/VaigundaRaJa345" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-                    <a href="https://x.com/Rj_Raja1313" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                        <i class="fa-brands fa-x-twitter"></i>
-                    </a>
-                    <a href="https://www.instagram.com/astro_raja03?utm_source=qr&igsh=aDJ0cnVpbGhtendz" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/vaigunda-raja-2b2984280?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin"></i>
-                    </a>
-                </div>
-            </div>
+            
+            <button class="nav-toggle magnetic-target" id="menu-open-btn" aria-label="Open Menu">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
         </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu">
+        <button class="close-btn" id="menu-close-btn" aria-label="Close Menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <ul>
+            <li><a href="#about" id="mobile-link-about">About</a></li>
+            <li><a href="#timeline" id="mobile-link-timeline">Experience</a></li>
+            <li><a href="#projects" id="mobile-link-projects">Projects</a></li>
+            <li><a href="#skills" id="mobile-link-skills">Skills</a></li>
+            <li><a href="#certifications" id="mobile-link-certs">Credentials</a></li>
+            <li><a href="#contact" id="mobile-link-contact">Contact</a></li>
+        </ul>
     </div>
 
-    <!-- ========== About Section ========== -->
-    <section id="about">
-        <div class="container">
-            <div class="row">
-                <div class="about-col-1">
-                    <img src="images/user5.png" alt="Portrait of Vaigundaraja">
-                </div>
-                <div class="about-col-2">
-                    <h1 class="sub-title">Myself ;</h1>
-                    <p>A passionate and dedicated Software Developer,<br><br>With a love for building dynamic, responsive, and user-focused web applications.<br><br>Skilled in both front-end and back-end technologies, I thrive on solving complex problems and delivering high-quality code.<br><br>My goal is to create seamless digital experiences that empower users and drive innovation.</p>
-                        
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Main Content Area -->
+    <main>
 
-    <!-- ========== Services Section ========== -->
-    <section id="services">
-        <div class="container">
-            <h1 class="sub-title">My Services</h1>
-            <div class="services-list">
-                <div>
-                    <i class="fa-solid fa-code"></i>
-                    <h2>Quick Aid</h2>
-                    <p>
-                        Designed UI for the project called Quick Aid, a simple and minimal design tailored for college students at a very low budget.
-                    </p>
-                    <a href="https://quick-aid-jmh2.onrender.com" target="_blank" rel="noopener noreferrer">Learn More</a>
-                </div>
-                <div>
-                    <i class="fa-solid fa-dumbbell"></i>
-                    <h2>Fitness Website</h2>
-                    <p>
-                        FitForge—a fitness-focused digital space crafted to inspire, instruct, and ignite your personal transformation. From strength training to flexibility flow.
-                    </p>
-                    <a>Coming Soon</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Skills Section ========== -->
-    <section id="skills">
-        <div class="container" class="skills-slider-wrapper">
-            <h1 class="sub-title">Skills</h1>
-            <div class="services-list" class="skills-slider">
-                <div class="skill-card">
-                    <i class="fa-solid fa-laptop-code"></i>
-                    <h2>Programming Languages</h2>
-                    <p>Experienced with Python, Flutter, and Dart to build a scalable web/mobile app.</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fa-solid fa-palette"></i>
-                    <h2>UI/UX & Web Design</h2>
-                    <p>Designing accessible, elegant interfaces using Figma, HTML, CSS, JavaScript, and modern libraries.</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fa-solid fa-bug"></i>
-                    <h2>Debugging & QA</h2>
-                    <br><br>
-                    <p>Strong problem-solver who hunts down bugs, writes tests, and ships stable code to production.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Achievements Section ========== -->
-    <section id="achievements">
-        <div class="container">
-            <h1 class="sub-title">Achievements</h1>
-            <div class="services-list">
-                <div>
-                    <i class="fa-solid fa-trophy"></i>
-                    <h2>Navodaya General Knowledge Competition</h2>
-                    <p>Achieved First Place<br>2019-2020</p>
-                    <li><a href="#certifications">Certification</a></li>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== Portfolio Section ========== -->
-   <section id="portfolio">
-    <div class="container">
-        <h1 class="sub-title">My Work</h1>
-        <div class="services-list">
-                <div class="layer">
-                    <h3>Quick Aid</h3><br>
-                    <p>
-                        Quick Aid is a responsive emergency contact web platform designed to store critical personal and vehicle information securely.<br>
-                        Users can register, manage emergency profiles, and generate unique Aztec codes linked to their data.<br>
-                        When scanned, these codes display essential details to bystanders, enabling timely help in emergencies.<br>
-                        Built with Flask, PostgreSQL, HTML/CSS/JavaScript, and hosted on Render for full device accessibility.
-                    </p>
-                    <a href="https://quick-aid-jmh2.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View Quick Aid Project">
-                        <i class="fa-solid fa-link"></i>
-                    </a>
-                </div>
-            <!-- Add more .work blocks for other projects as needed -->
-        </div>
-    </div>
-</section>
-
-
-    <!-- ========== Certifications Section ========== -->
-    <section id="certifications">
-  <div class="container">
-    <h1 class="sub-title">Certifications</h1>
-    <div class="slider">
-      <div class="slides">
-        <img src="images/Navodaya_page-0001.jpg" alt="Certificate 1">
-        <img src="images/C++_page-0001.jpg" alt="Certificate 2">
-        <img src="images/Ethical_hacking_page-0001.jpg" alt="Certificate 3">
-        <img src="images/Ms_office_page-0001.jpg" alt="Certificate 4">
-        <img src="images/Adavanced_computing_Application_page-0001.jpg" alt="Certificate 5">
-        <img src="images/Saveetha_Brain_teaser_page-0001.jpg" alt="Certificate 6">
-        <img src="images/Saveetha_Debate_page-0001.jpg" alt="Certificate 7">
-        <img src="images/Change_ministires_page-0001.jpg" alt="Certificate 8">
-        <img src="images/Debate_page-0001.jpg" alt="Certificate 9">
-        <img src="images/Quiz_Competition_page-0001.jpg" alt="Certificate 10">
-
-        <!-- Add more certificate images as needed -->
-      </div>
-    </div>
-  </div>
-</section>
-    <!-- ========== Contact Section ========== -->
-    <section id="contact">
-        <div class="contact">
+        <!-- ========== Hero Section ========== -->
+        <section id="hero">
             <div class="container">
-                <div class="row">
-                    <div class="contact-left">
-                        <h1 class="sub-title">Contact Me</h1>
-                        <p><i class="fa-solid fa-paper-plane"></i> vaigundaraja1313@gmail.com</p>
-                        <p><i class="fa-solid fa-phone"></i> 8248976853</p>
-                        <div class="social-icons">
-                            
-                            <a href="https://x.com/Rj_Raja1313" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                <div class="hero-grid">
+                    <h1 class="hero-main-title">
+                        <span class="stagger-reveal">Hi, I'm</span>
+                        <span class="stagger-reveal text-accent font-serif">Vaigundaraja</span>
+                    </h1>
+                    
+                    <div class="hero-meta-row">
+                        <p class="hero-tagline">
+                            “Of course, bad code can be cleaned”
+                        </p>
+                        
+                        <p class="hero-description">
+                            A software developer crafting premium responsive architectures, balanced by design systems and corporate marketing insights.
+                        </p>
+                        
+                        <div class="hero-socials">
+                            <a href="https://github.com/VaigundaRaJa345" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="magnetic-target">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="https://x.com/Rj_Raja1313" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X" class="magnetic-target">
                                 <i class="fa-brands fa-x-twitter"></i>
                             </a>
-                            <a href="https://www.instagram.com/astro_raja03?utm_source=qr&igsh=aDJ0cnVpbGhtendz" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <a href="https://www.instagram.com/astro_raja03?utm_source=qr&igsh=aDJ0cnVpbGhtendz" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="magnetic-target">
                                 <i class="fa-brands fa-instagram"></i>
                             </a>
-                            <a href="https://www.linkedin.com/in/vaigunda-raja-2b2984280?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <a href="https://www.linkedin.com/in/vaigunda-raja-2b2984280?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="magnetic-target">
                                 <i class="fa-brands fa-linkedin"></i>
                             </a>
-                            <a href="https://github.com/VaigundaRaJa345" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                            <i class="fa-brands fa-github"></i>
                         </div>
-                        <a href="#" id="cv-link" class="btn btn2">Download CV/Resume</a>
-                    </div>
-                    <div class="contact-right">
-                        <form name="submit-to-google-sheet" aria-label="Contact Form">
-                            <label>
-                                <input type="text" name="Name" placeholder="Your Name" required>
-                            </label>
-                            <label>
-                                <input type="email" name="Email" placeholder="Your Email" required>
-                            </label>
-                            <label>
-                                <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                            </label><br>
-                            <button type="submit" class="btn btn2">Submit</button>
-                        </form>
-                        <span id="msg"></span>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="copyright">
-            <p>© Vaigundaraja. All Rights Reserved.</p>
-        </div>
-    </section>
+            
+            <div class="hero-scroll-indicator" aria-hidden="true">
+                <span>Scroll Down</span>
+                <div class="hero-scroll-line"></div>
+            </div>
+        </section>
 
+        <!-- ========== About Section ========== -->
+        <section id="about">
+            <div class="container">
+                <div class="section-label">01 / Story</div>
+                
+                <div class="about-grid">
+                    <div class="about-portrait-wrapper" data-speed="0.1">
+                        <img src="images/user5.png" alt="Vaigundaraja Portrait">
+                        <div class="about-portrait-frame"></div>
+                    </div>
+                    
+                    <div class="about-content">
+                        <h2 class="about-title">Myself ;</h2>
+                        
+                        <div class="about-role-card">
+                            <div class="about-role-label">Current Direction</div>
+                            <h3 class="about-role-title">Marketing Executive</h3>
+                            <div class="about-role-company">Velammal Knowledge Park</div>
+                        </div>
+                        
+                        <div class="about-description">
+                            <p>
+                                I am a passionate and dedicated Software Developer with a love for building dynamic, responsive, and user-focused web applications.
+                            </p>
+                            <p>
+                                Skilled in both front-end and back-end technologies, I thrive on solving complex problems, structuring clean databases, and shipping stable, semantic code. 
+                            </p>
+                            <p>
+                                In addition to software development, my role as a Marketing Executive at Velammal Knowledge Park allows me to blend creative strategy, branding, and technical tools to shape premium digital identities and engage target audiences effectively.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- ========== slider ========== -->
+        <!-- ========== Experience / Timeline Section ========== -->
+        <section id="timeline">
+            <div class="container">
+                <div class="section-label">02 / Timeline</div>
+                
+                <div class="timeline-header">
+                    <h2 class="about-title">Professional Journey</h2>
+                </div>
+                
+                <div class="timeline-track-wrapper">
+                    <!-- Progress tracks (Animated with GSAP) -->
+                    <div class="timeline-progress-line"></div>
+                    <div class="timeline-progress-indicator"></div>
+                    
+                    <!-- Item 1: Marketing Exec -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-grid">
+                            <div class="timeline-year">2024 — Present</div>
+                            <div class="timeline-content-card">
+                                <h3 class="timeline-item-title">Marketing Executive</h3>
+                                <h4 class="timeline-item-subtitle">Velammal Knowledge Park</h4>
+                                <p class="timeline-item-desc">
+                                    Directing regional branding campaigns, optimizing public relations, and managing web communication channels. Blending software tools with communication design to scale user acquisition.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2: Freelancer -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-grid">
+                            <div class="timeline-year">2023 — Present</div>
+                            <div class="timeline-content-card">
+                                <h3 class="timeline-item-title">Freelance Software Developer</h3>
+                                <h4 class="timeline-item-subtitle">Independent Practice</h4>
+                                <p class="timeline-item-desc">
+                                    Engineering robust backends and minimal frontend layouts. Developed Quick Aid (emergency profile mapping with Aztec QR integration) and FitForge (fitness training platforms).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3: Training -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-grid">
+                            <div class="timeline-year">2020 — 2023</div>
+                            <div class="timeline-content-card">
+                                <h3 class="timeline-item-title">Systems & Languages Studies</h3>
+                                <h4 class="timeline-item-subtitle">Technical Training & Hackathons</h4>
+                                <p class="timeline-item-desc">
+                                    Specialized in Python programming, cross-platform mobile apps (Flutter, Dart), basic ethical hacking layers, and web application design. Completed collegiate debugging panels and coding events.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 4: Achievements -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-grid">
+                            <div class="timeline-year">2019 — 2020</div>
+                            <div class="timeline-content-card">
+                                <h3 class="timeline-item-title">First Place Award</h3>
+                                <h4 class="timeline-item-subtitle">Navodaya General Knowledge Competition</h4>
+                                <p class="timeline-item-desc">
+                                    Achieved First Place in the general knowledge and logical reasoning tournament, showcasing strong research capacity, strategic deduction, and multi-disciplinary academic excellence.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- ========== JavaScript ========== -->
-    <script>
-        // Navigation menu toggle
-        const sidemenu = document.getElementById("sidemenu");
-        function openmenu() { sidemenu.style.right = "0"; }
-        function closemenu() { sidemenu.style.right = "-200px"; }
+        <!-- ========== Projects Showcase Section ========== -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-label">03 / Works</div>
+                
+                <div class="projects-header">
+                    <h2 class="about-title">Selected Projects</h2>
+                </div>
+                
+                <div class="projects-list">
+                    <!-- Project 1: Quick Aid -->
+                    <article class="project-item">
+                        <div class="project-media-wrap hover-project-target" data-speed="0.05">
+                            <div class="project-placeholder-bg">
+                                <div class="project-placeholder-shape"></div>
+                                <i class="fa-solid fa-truck-medical project-placeholder-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="project-info-wrap">
+                            <div class="project-number">01 / STABLE BUILD</div>
+                            <h3 class="project-title">Quick Aid</h3>
+                            <div class="project-tags">
+                                <span class="project-tag">Flask</span>
+                                <span class="project-tag">PostgreSQL</span>
+                                <span class="project-tag">Aztec QR</span>
+                                <span class="project-tag">Responsive UI</span>
+                            </div>
+                            <p class="project-desc">
+                                Quick Aid is a responsive emergency contact web platform designed to store critical personal and vehicle information securely. Users can register, manage emergency profiles, and generate unique Aztec codes linked to their data. When scanned, these codes display essential details to bystanders, enabling timely help in emergencies. Built with Flask, PostgreSQL, HTML/CSS/JavaScript, and hosted on Render.
+                            </p>
+                            <a href="https://quick-aid-jmh2.onrender.com" target="_blank" rel="noopener noreferrer" class="project-link-btn magnetic-target" aria-label="Learn more about Quick Aid">
+                                Learn More <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
+                    
+                    <!-- Project 2: FitForge -->
+                    <article class="project-item">
+                        <div class="project-media-wrap hover-project-target" data-speed="-0.05">
+                            <div class="project-placeholder-bg">
+                                <div class="project-placeholder-shape"></div>
+                                <i class="fa-solid fa-dumbbell project-placeholder-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="project-info-wrap">
+                            <div class="project-number">02 / ARCHITECTURE</div>
+                            <h3 class="project-title">FitForge</h3>
+                            <div class="project-tags">
+                                <span class="project-tag">Figma Design</span>
+                                <span class="project-tag">HTML5/CSS3</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">Concept</span>
+                            </div>
+                            <p class="project-desc">
+                                A fitness-focused digital space crafted to inspire, instruct, and ignite personal transformation. Offers tracking flows and guidelines from strength conditioning to flexibility routines. Engineered as a clean, high-performance static web app.
+                            </p>
+                            <span class="project-link-btn" style="border-bottom-color: var(--border-color); opacity: 0.6; cursor: default;">
+                                Coming Soon <i class="fa-solid fa-hourglass-half"></i>
+                            </span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-        document.getElementById("cv-link").addEventListener("click", function(event) {
-      event.preventDefault();
-      const link = document.createElement("a");
-      link.href = "images/vaigundaraja_resume.pdf"; // Path to your CV PDF
-      link.download = "Vaigundaraja_Resume.pdf";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    });
+        <!-- ========== Skills Section ========== -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-label">04 / Expertise</div>
+                
+                <div class="timeline-header">
+                    <h2 class="about-title">Skills & Capabilities</h2>
+                </div>
+                
+                <div class="skills-grid">
+                    <!-- Category 1: Languages -->
+                    <div class="skill-category-card">
+                        <div class="skill-icon-box">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="skill-category-title">Programming</h3>
+                        <p class="skill-category-desc">
+                            Experienced with Python, Flutter, and Dart to build a scalable web/mobile app.
+                        </p>
+                        <div class="skill-tags-wrapper">
+                            <span class="skill-item-tag">Python</span>
+                            <span class="skill-item-tag">Flutter</span>
+                            <span class="skill-item-tag">Dart</span>
+                            <span class="skill-item-tag">C++</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Category 2: UI Design -->
+                    <div class="skill-category-card">
+                        <div class="skill-icon-box">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h3 class="skill-category-title">UI/UX & Web</h3>
+                        <p class="skill-category-desc">
+                            Designing accessible, elegant interfaces using Figma, HTML, CSS, JavaScript, and modern libraries.
+                        </p>
+                        <div class="skill-tags-wrapper">
+                            <span class="skill-item-tag">Figma</span>
+                            <span class="skill-item-tag">HTML5 / CSS3</span>
+                            <span class="skill-item-tag">Vanilla JS</span>
+                            <span class="skill-item-tag">GSAP</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Category 3: Debugging -->
+                    <div class="skill-category-card">
+                        <div class="skill-icon-box">
+                            <i class="fa-solid fa-bug-slash"></i>
+                        </div>
+                        <h3 class="skill-category-title">Debugging & QA</h3>
+                        <p class="skill-category-desc">
+                            Strong problem-solver who hunts down bugs, writes tests, and ships stable code to production.
+                        </p>
+                        <div class="skill-tags-wrapper">
+                            <span class="skill-item-tag">Bug Hunting</span>
+                            <span class="skill-item-tag">Unit Testing</span>
+                            <span class="skill-item-tag">Git / Versioning</span>
+                            <span class="skill-item-tag">Database QA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        // Google Sheet form submit
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbyhmQW7TywJ1pHeSXkAZq-gXtVPtFtnmiVxOnfq3TXyyNpwbX7f6o24qOqb31NMORk6VA/exec';
-        const form = document.forms['submit-to-google-sheet'];
-        const msg = document.getElementById("msg");
-        form.addEventListener('submit', e => {
-            e.preventDefault();
-            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-              .then(response => {
-                  msg.innerHTML = "Message sent successfully!";
-                  setTimeout(() => { msg.innerHTML = ""; }, 5000);
-                  form.reset();
-              })
-              .catch(error => {
-                  msg.innerHTML = "Error sending message!";
-                  setTimeout(() => { msg.innerHTML = ""; }, 5000);
-              });
-        });
-    </script>
+        <!-- ========== Certifications Section ========== -->
+        <section id="certifications">
+            <div class="container">
+                <div class="section-label">05 / Credentials</div>
+                
+                <div class="timeline-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;">
+                    <h2 class="about-title" style="margin-bottom: 0;">Certifications</h2>
+                    <div class="cert-controls" aria-label="Slider Controls">
+                        <button class="cert-arrow-btn magnetic-target" id="slide-prev" aria-label="Previous Certificate">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button class="cert-arrow-btn magnetic-target" id="slide-next" aria-label="Next Certificate">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="cert-slider-container" id="cert-slider">
+                    <div class="cert-slides-track" id="cert-track">
+                        
+                        <!-- Cert 1 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/Navodaya_page-0001.jpg" alt="Navodaya GK Competition Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">General Knowledge Competition</h3>
+                                <span class="cert-card-issuer">First Place - Navodaya</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Cert 2 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/C++_page-0001.jpg" alt="C++ Programming Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">C++ Programming</h3>
+                                <span class="cert-card-issuer">Technical Certification</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Cert 3 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/Ethical_hacking_page-0001.jpg" alt="Ethical Hacking Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">Ethical Hacking Foundations</h3>
+                                <span class="cert-card-issuer">Cyber Security</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Cert 4 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/Ms_office_page-0001.jpg" alt="MS Office Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">Microsoft Office Suite</h3>
+                                <span class="cert-card-issuer">Office Automation</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Cert 5 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/Adavanced_computing_Application_page-0001.jpg" alt="Advanced Computing Applications Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">Advanced Computing</h3>
+                                <span class="cert-card-issuer">Application Architecture</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Cert 6 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/Saveetha_Brain_teaser_page-0001.jpg" alt="Saveetha Brain Teaser Winner Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">Collegiate Brain Teaser</h3>
+                                <span class="cert-card-issuer">Winner - Saveetha</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Cert 7 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/Saveetha_Debate_page-0001.jpg" alt="Saveetha Debate Competition Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">Collegiate Debate Panel</h3>
+                                <span class="cert-card-issuer">Representative - Saveetha</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Cert 8 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/Change_ministires_page-0001.jpg" alt="Change Ministries Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">Leadership & Service</h3>
+                                <span class="cert-card-issuer">Change Ministries</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Cert 9 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/Debate_page-0001.jpg" alt="Debate Competition Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">Public Speaking Debate</h3>
+                                <span class="cert-card-issuer">Speech Contest Certificate</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Cert 10 -->
+                        <div class="cert-card">
+                            <div class="cert-img-wrap">
+                                <img src="images/Quiz_Competition_page-0001.jpg" alt="Quiz Competition Certificate">
+                            </div>
+                            <div class="cert-card-info">
+                                <h3 class="cert-card-title">Academic Quiz Bowl</h3>
+                                <span class="cert-card-issuer">Collegiate Competition</span>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Contact Section ========== -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-details">
+                        <div class="section-label">06 / Connection</div>
+                        <h2 class="contact-title">Let’s shape something meaningful.</h2>
+                        
+                        <div class="contact-items">
+                            <!-- Email -->
+                            <a href="mailto:vaigundaraja1313@gmail.com" class="contact-item-link magnetic-target">
+                                <div class="contact-item-icon">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </div>
+                                <div class="contact-item-text">
+                                    <span class="contact-item-label">Write me an email</span>
+                                    <span class="contact-item-value">vaigundaraja1313@gmail.com</span>
+                                </div>
+                            </a>
+                            
+                            <!-- Phone -->
+                            <a href="tel:8248976853" class="contact-item-link magnetic-target">
+                                <div class="contact-item-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div class="contact-item-text">
+                                    <span class="contact-item-label">Give me a ring</span>
+                                    <span class="contact-item-value">8248976853</span>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <a href="#" id="cv-link" class="download-resume-btn magnetic-target" aria-label="Download CV Resume">
+                            Download CV / Resume <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="contact-form-wrap">
+                        <form name="submit-to-google-sheet" class="contact-form" aria-label="Contact Form">
+                            <div class="form-group">
+                                <input type="text" name="Name" id="form-name" class="form-input" placeholder=" " required>
+                                <label for="form-name" class="form-label">Your Name</label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="email" name="Email" id="form-email" class="form-input" placeholder=" " required>
+                                <label for="form-email" class="form-label">Your Email</label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <textarea name="Message" id="form-message" class="form-input" placeholder=" " rows="4" required></textarea>
+                                <label for="form-message" class="form-label">Your Message</label>
+                            </div>
+                            
+                            <button type="submit" class="form-submit-btn magnetic-target">
+                                Submit Message <i class="fa-solid fa-arrow-right-long" style="margin-left: 8px;"></i>
+                            </button>
+                        </form>
+                        <div id="msg"></div>
+                    </div>
+                </div>
+                
+                <!-- Footer area -->
+                <footer class="copyright-footer">
+                    <p>© 2026 Vaigundaraja. All Rights Reserved.</p>
+                    <p>Designed & Handcrafted with Creative-Developer Sensibilities.</p>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FontAwesome Kit & Animation CDNs -->
+    <script src="https://kit.fontawesome.com/bb158cfafa.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    
+    <!-- Custom Interactive Scripts -->
+    <script src="java.js"></script>
 </body>
 </html>
