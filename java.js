@@ -375,13 +375,13 @@ document.addEventListener("DOMContentLoaded", () => {
         cvBtn.addEventListener("click", (e) => {
             e.preventDefault();
             const link = document.createElement("a");
-            link.href = "images/vaigundaraja_resume.pdf";
-            link.download = "Vaigundaraja_Resume.pdf";
+            link.href = "images/revathi_a_resume.pdf";
+            link.download = "Revathi_A_Resume.pdf";
             
             // Fallback for case matches in folder structure
             link.onerror = () => {
-                link.href = "images/VAIGUNDA RAJA.pdf";
-                link.download = "VaigundaRaja_CV.pdf";
+                link.href = "images/Revathi_A_CV.pdf";
+                link.download = "Revathi_A_CV.pdf";
             };
 
             document.body.appendChild(link);
